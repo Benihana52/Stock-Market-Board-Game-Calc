@@ -1,14 +1,8 @@
 import React, { Component } from 'react';
-import Table from 'react-bootstrap/Table';
 import Dropdown from 'react-bootstrap/Dropdown';
 import DropdownButton from 'react-bootstrap/DropdownButton';
 
 export default class DropDownStocks extends Component {
-
-    constructor(props) {
-        super(props);
-        //console.log("CONSTRUCT A DropDownStocks item!!", props);
-    }
 
     render() {
         // console.log("I am re-rendering the DropDownStocks item '" + this.props.name + "_Dropdown' now!", this.props)

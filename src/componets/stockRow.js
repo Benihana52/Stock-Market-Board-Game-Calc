@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import Table from 'react-bootstrap/Table';
 
 export default class Stockrow extends Component {
     //props = {
@@ -9,11 +8,6 @@ export default class Stockrow extends Component {
     //    price: 0,
     //    onChange: function (event) { }
     //};
-
-    constructor(props) {
-        super(props);
-        //console.log("CONSTRUCT A Stockrow item!!", props);
-    }
 
     currencyFormat(num) {
         return num.toFixed().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,')
