@@ -11,3 +11,46 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+.action-bar td {
+    vertical-align: middle;
+}
+
+@media (pointer: coarse) {
+    .action-bar button,
+    .action-bar input[type="number"] {
+        min-height: 44px;
+    }
+
+    .action-bar button {
+        min-width: 44px;
+    }
+
+    .action-bar input[type="number"] {
+        font-size: 16px;
+    }
+
+    .table.table-hover > tbody > tr:hover > * {
+        color: inherit;
+    }
+
+    .stock-owned-input {
+        color: #212529;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .stock-owned-input::placeholder {
+            color: #212529;
+            opacity: 1;
+    }
+
+    .player-stock-row > td {
+        vertical-align: middle;
+    }
+
+    .player-stock-row > td,
+    .net-worth-row > td {
+        vertical-align: middle;
+    }
+}

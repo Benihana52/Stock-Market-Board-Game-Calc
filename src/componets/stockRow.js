@@ -16,10 +16,11 @@ export default class Stockrow extends Component {
     render() {
         // console.log("I am re-rendering the Stockrow item '" + this.props.name + "' now!", this.props)
         return (
-            <tr style={this.props.style} align='center' valign='center'>
+            <tr className="player-stock-row" style={this.props.style} align='center' valign='center'>
                 <td><span className="m-1">{this.props.name}</span></td>
                 <td><span className="m-1">${this.props.price}</span></td>
                 <td><input
+                    className="stock-owned-input"
                     inputMode="numeric"
                     pattern="[0-9]*"
                     style={{ width: "100%" }}

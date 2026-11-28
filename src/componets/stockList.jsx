@@ -936,7 +936,7 @@ export default class Stocklist extends Component {
                             <td>Wallet: </td>
                             <td><span>${this.currencyFormat(this.state.walletTotal)}</span></td>
                         </tr>
-                        <tr style={this.totalStyle} align='center'>
+                        <tr className="net-worth-row" style={this.totalStyle} align='center'>
                             <td> {this.state.buttonDisabledBrokerFee ? <button
                                 className="m-1"
                                 style={{ backgroundColor: 'grey', color: 'black', height: '100%' }}
@@ -987,7 +987,7 @@ export default class Stocklist extends Component {
                     </tbody>
                 </Table>
 
-                <Table /*Action Bar*/>
+                <Table className="action-bar">
                     <thead align='center' valign='center'>
                         <tr onClick={() => this.setState({ actionExpanded: !this.state.actionExpanded })}>
                             <th
