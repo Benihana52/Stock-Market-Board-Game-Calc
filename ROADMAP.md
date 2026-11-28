@@ -29,7 +29,8 @@ Improve the calculator layout for phones, tablets, laptops, and desktops while m
 - [x] Hide browser stepper arrows on calculator number fields.
 - [x] Replace negative entries in Stock Owned with zero.
 - [x] Show readable Sell Stock and Sub. Stock errors below the Action Bar and dismiss them after six seconds or when the player edits the quantity.
-- [ ] Verify that subtracting 5 from 0 or selling 6 of 5 leaves holdings and wallet unchanged. Verify that selling or subtracting exactly 5 of 5 leaves 0 shares.- [ ] Review existing interface and hardcoded styling.
+- [ ] Verify that subtracting 5 from 0 or selling 6 of 5 leaves holdings and wallet unchanged. Verify that selling or subtracting exactly 5 of 5 leaves 0 shares.
+- [ ] Review existing interface and hardcoded styling.
 - [ ] Separate interface components from calculation logic where appropriate.
 - [ ] Develop a dedicated mobile layout.
 - [ ] Develop a dedicated desktop layout.
