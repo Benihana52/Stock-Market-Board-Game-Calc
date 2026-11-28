@@ -711,8 +711,37 @@ export default class Stocklist extends Component {
 
     }
 
+    quantityErrorTimers = {};
+
     //componentDidUpdate is executed when the component is re-rendered.
     componentDidUpdate(prevProps, prevStates) {
+
+        // Clear validation messages without erasing a new quantity.
+        const quantityFields = ['actionBarStockSubInput', 'actionBarSellStockInput'];
+
+        quantityFields.forEach((field) => {
+            const message = this.state[field];
+
+            if (message === prevStates[field]) {
+                return;
+            }
+
+            clearTimeout(this.quantityErrorTimers[field]);
+
+            if (typeof message !== 'string' || !message.startsWith('Invalid Input:')) {
+                return;
+            }
+
+            this.quantityErrorTimers[field] = setTimeout(() => {
+                this.setState((currentState) => {
+                    if (currentState[field] !== message) {
+                        return null;
+                    }
+
+                    return { [field]: 0 };
+                });
+            }, 6000);
+        });
 
         // turns all of the states to a dict for storage
         var localStorageStateDict = {
@@ -1172,7 +1201,7 @@ export default class Stocklist extends Component {
                                     pattern="[0-9]*"
                                     style={{ width: "100%" }}
                                     type="number"
-                                    placeholder={this.state.actionBarStockSubInput}
+                                    placeholder={Number(this.state.actionBarStockSubInput) || 0}
                                     onChange={(e) => this.setState({ actionBarStockSubInput: e.target.value })}
                                     onBlur={(event) => event.target.value = null}
                                 />
@@ -1302,7 +1331,7 @@ export default class Stocklist extends Component {
                                     pattern="[0-9]*"
                                     style={{ width: "100%" }}
                                     type="number"
-                                    placeholder={this.state.actionBarSellStockInput}
+                                    placeholder={Number(this.state.actionBarSellStockInput) || 0}
                                     onChange={(e) => this.setState({ actionBarSellStockInput: e.target.value })}
                                     onBlur={(event) => event.target.value = null}
                                 />
@@ -1376,6 +1405,20 @@ export default class Stocklist extends Component {
                         </tbody>
                         : <tbody></tbody>}
                 </Table>
+
+                {/* Keep validation messages outside the table so its columns stay in place. */}
+                {this.state.actionExpanded &&
+                    String(this.state.actionBarStockSubInput).startsWith('Invalid Input:') && (
+                        <div className="action-bar-error" role="alert">
+                            {this.state.actionBarStockSubInput}
+                        </div>
+                    )}
+                {this.state.actionExpanded &&
+                    String(this.state.actionBarSellStockInput).startsWith('Invalid Input:') && (
+                        <div className="action-bar-error" role="alert">
+                            {this.state.actionBarSellStockInput}
+                        </div>
+                    )}
 
                 <div style={{
                     backgroundColor: 'black',
