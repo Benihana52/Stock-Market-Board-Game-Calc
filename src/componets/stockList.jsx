@@ -1103,7 +1103,7 @@ export default class Stocklist extends Component {
                                     />
                                 </td>
                                 <td align='center'><input
-                                    inputprops={{ inputMode: 'numeric' }}
+                                    inputMode="numeric"
                                     pattern="[0-9]*"
                                     style={{ width: "100%" }}
                                     type="number"
@@ -1168,7 +1168,7 @@ export default class Stocklist extends Component {
                                     />
                                 </td>
                                 <td align='center'><input
-                                    inputprops={{ inputMode: 'numeric' }}
+                                    inputMode="numeric"
                                     pattern="[0-9]*"
                                     style={{ width: "100%" }}
                                     type="number"
@@ -1233,7 +1233,7 @@ export default class Stocklist extends Component {
                                     />
                                 </td>
                                 <td align='center'><input
-                                    inputprops={{ inputMode: 'numeric' }}
+                                    inputMode="numeric"
                                     pattern="[0-9]*"
                                     style={{ width: "100%" }}
                                     type="number"
@@ -1298,7 +1298,7 @@ export default class Stocklist extends Component {
                                     />
                                 </td>
                                 <td align='center'><input
-                                    inputprops={{ inputMode: 'numeric' }}
+                                    inputMode="numeric"
                                     pattern="[0-9]*"
                                     style={{ width: "100%" }}
                                     type="number"
@@ -1630,7 +1630,7 @@ export default class Stocklist extends Component {
                         </tr>
                         <tr style={{ backgroundColor: 'black', color: 'white', }} align='center'>
                             <td align='center' className="square border-start"><input
-                                inputprops={{ inputMode: 'numeric' }}
+                                inputMode="numeric"
                                 pattern="[0-9]*"
                                 style={{ width: "100%" }}
                                 type="number"
@@ -1650,7 +1650,7 @@ export default class Stocklist extends Component {
                                 </button>
                             </td>
                             <td align='center'><input
-                                inputprops={{ inputMode: 'numeric' }}
+                                inputMode="numeric"
                                 pattern="[0-9]*"
                                 style={{ width: "100%" }}
                                 type="number"

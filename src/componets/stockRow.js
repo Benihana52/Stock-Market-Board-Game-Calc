@@ -20,7 +20,7 @@ export default class Stockrow extends Component {
                 <td><span className="m-1">{this.props.name}</span></td>
                 <td><span className="m-1">${this.props.price}</span></td>
                 <td><input
-                    inputprops={{ inputMode: 'numeric' }}
+                    inputMode="numeric"
                     pattern="[0-9]*"
                     style={{ width: "100%" }}
                     type="number"
