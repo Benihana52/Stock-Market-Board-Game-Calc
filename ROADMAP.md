@@ -22,11 +22,14 @@ Restore the original application and establish a reliable foundation for future 
 
 Improve the calculator layout for phones, tablets, laptops, and desktops while maintaining identical functionality across all devices.
 
-- [x] Request a numeric keyboard for quantity and wallet fields. The iPad still shows the numbers-and-symbols keyboard.
-- [x] Enlarge Action Bar buttons and quantity inputs on touch screens.
-- [x] Improve Stock Owned readability, row alignment, and hover contrast on touch screens.
-- [ ] Show a visible error when Sell Stock or Sub. Stock exceeds the shares owned. Keep holdings and wallet unchanged. Verify that subtracting 5 from 0 leaves Stock Owned showing 0 and displays an error.
-- [ ] Review existing interface and hardcoded styling.
+- [x] Request a numeric keyboard for quantity and wallet fields. On iPad, Safari still shows the numbers-and-symbols keyboard.
+- [x] Enlarge Action Bar buttons and quantity fields on touch screens.
+- [x] Improve Stock Owned text, row alignment, and table hover contrast across screen sizes.
+- [x] Cap the width of Stock Owned fields on wider screens.
+- [x] Hide browser stepper arrows on calculator number fields.
+- [x] Replace negative entries in Stock Owned with zero.
+- [x] Show readable Sell Stock and Sub. Stock errors below the Action Bar and dismiss them after six seconds or when the player edits the quantity.
+- [ ] Verify that subtracting 5 from 0 or selling 6 of 5 leaves holdings and wallet unchanged. Verify that selling or subtracting exactly 5 of 5 leaves 0 shares.- [ ] Review existing interface and hardcoded styling.
 - [ ] Separate interface components from calculation logic where appropriate.
 - [ ] Develop a dedicated mobile layout.
 - [ ] Develop a dedicated desktop layout.
