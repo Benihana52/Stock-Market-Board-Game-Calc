@@ -10,18 +10,21 @@ Restore the original application and establish a reliable foundation for future 
 - [x] Restore GitHub authentication.
 - [x] Add calculator regression tests and verify a Windows production build.
 - [x] Document the app, saved games, current calculator behavior, and testing steps.
-- [ ] Prepare a production build from committed `Development` code.
-- [ ] Test the compiled app in a browser using the checklist in [TESTING.md](TESTING.md).
+- [x] Prepare a production build from committed `Development` code.
+- [x] Test the compiled app in a browser using the checklist in [TESTING.md](TESTING.md).
 - [ ] Merge verified development changes into `master`.
-- [ ] Publish the verified static files to `Build` for deployment.
+- [x] Publish the verified static files to `Build` for deployment.
 - [ ] Verify deployment to the family server.
 - [ ] Update project documentation and changelog.
-- [ ] Tag the release source as `v1.2.0`.
+- [x] Tag the release source as `v1.2.0`.
 
 ## 1.3.0 — Responsive Interface & Accessibility
 
 Improve the calculator layout for phones, tablets, laptops, and desktops while maintaining identical functionality across all devices.
 
+- [x] Request a numeric keyboard for quantity and wallet fields. The iPad still shows the numbers-and-symbols keyboard.
+- [x] Enlarge Action Bar buttons and quantity inputs on touch screens.
+- [x] Improve Stock Owned readability, row alignment, and hover contrast on touch screens.
 - [ ] Review existing interface and hardcoded styling.
 - [ ] Separate interface components from calculation logic where appropriate.
 - [ ] Develop a dedicated mobile layout.

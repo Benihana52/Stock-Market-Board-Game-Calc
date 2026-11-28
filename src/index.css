@@ -12,6 +12,7 @@ code {
     monospace;
 }
 
+/* Make Action Bar controls easier to tap on touch screens. */
 .action-bar td {
     vertical-align: middle;
 }
@@ -52,5 +53,12 @@ code {
     .player-stock-row > td,
     .net-worth-row > td {
         vertical-align: middle;
+    }
+}
+
+/* Keep Stock Owned fields from stretching on wider screens. */
+@media (min-width: 768px) {
+    .stock-owned-input {
+        max-width: 8rem;
     }
 }
