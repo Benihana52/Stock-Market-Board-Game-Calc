@@ -12,11 +12,31 @@ code {
     monospace;
 }
 
-/* Make Action Bar controls easier to tap on touch screens. */
-.action-bar td {
+/* Center the controls and values beside taller fields and buttons. */
+.action-bar td,
+.player-stock-row > td,
+.net-worth-row > td {
     vertical-align: middle;
 }
 
+/* Keep the row's text color when Bootstrap highlights it. */
+.table.table-hover > tbody > tr:hover > * {
+    color: inherit;
+}
+
+/* Make share counts readable while typing and after leaving the field. */
+.stock-owned-input {
+    color: #212529;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+    .stock-owned-input::placeholder {
+        color: #212529;
+        opacity: 1;
+    }
+
+/* Make Action Bar controls easier to tap on touch screens. */
 @media (pointer: coarse) {
     .action-bar button,
     .action-bar input[type="number"] {
@@ -30,35 +50,22 @@ code {
     .action-bar input[type="number"] {
         font-size: 16px;
     }
-
-    .table.table-hover > tbody > tr:hover > * {
-        color: inherit;
-    }
-
-    .stock-owned-input {
-        color: #212529;
-        font-size: 14px;
-        font-weight: 600;
-    }
-
-    .stock-owned-input::placeholder {
-            color: #212529;
-            opacity: 1;
-    }
-
-    .player-stock-row > td {
-        vertical-align: middle;
-    }
-
-    .player-stock-row > td,
-    .net-worth-row > td {
-        vertical-align: middle;
-    }
 }
 
-/* Keep Stock Owned fields from stretching on wider screens. */
+/* Keep share fields from stretching on wider screens. */
 @media (min-width: 768px) {
     .stock-owned-input {
         max-width: 8rem;
     }
 }
+
+/* Hide the browser's stepper arrows in Stock Owned fields. */
+.stock-owned-input {
+    appearance: textfield;
+}
+
+    .stock-owned-input::-webkit-inner-spin-button,
+    .stock-owned-input::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
