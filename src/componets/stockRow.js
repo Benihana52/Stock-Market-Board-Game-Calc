@@ -22,11 +22,19 @@ export default class Stockrow extends Component {
                 <td><input
                     className="stock-owned-input"
                     inputMode="numeric"
+                    min="0"
                     pattern="[0-9]*"
                     style={{ width: "100%" }}
                     type="number"
                     placeholder={this.props.amount}
-                    onChange={this.props.onChange}
+                    onChange={(event) => {
+                        // Clamp negative entries before updating the player's holdings.
+                        if (Number(event.target.value) < 0) {
+                            event.target.value = '0';
+                        }
+
+                        this.props.onChange(event);
+                    }}
                     onBlur={(event) => event.target.value = null}
                 />
                 </td>

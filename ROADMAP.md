@@ -25,6 +25,7 @@ Improve the calculator layout for phones, tablets, laptops, and desktops while m
 - [x] Request a numeric keyboard for quantity and wallet fields. The iPad still shows the numbers-and-symbols keyboard.
 - [x] Enlarge Action Bar buttons and quantity inputs on touch screens.
 - [x] Improve Stock Owned readability, row alignment, and hover contrast on touch screens.
+- [ ] Show a visible error when Sell Stock or Sub. Stock exceeds the shares owned. Keep holdings and wallet unchanged. Verify that subtracting 5 from 0 leaves Stock Owned showing 0 and displays an error.
 - [ ] Review existing interface and hardcoded styling.
 - [ ] Separate interface components from calculation logic where appropriate.
 - [ ] Develop a dedicated mobile layout.
