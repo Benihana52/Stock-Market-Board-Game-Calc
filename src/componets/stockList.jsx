@@ -1853,6 +1853,7 @@ export default class Stocklist extends Component {
                         justifyContent: 'left',
                     }}>
                         &copy; {current.getFullYear()} &nbsp; <em></em>  Designed and Created by: Benjamin Brown
+                        {process.env.REACT_APP_VERSION && <span>&nbsp;· v{process.env.REACT_APP_VERSION}</span>}
                     </footer>
                 </div>
             </div >
