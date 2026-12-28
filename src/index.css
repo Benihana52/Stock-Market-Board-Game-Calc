@@ -14,6 +14,8 @@ code {
 
 /* Center the controls and values beside taller fields and buttons. */
 .action-bar td,
+.wallet-controls td,
+.buy-calculator td,
 .player-stock-row > td,
 .net-worth-row > td {
     vertical-align: middle;
@@ -24,38 +26,46 @@ code {
     color: inherit;
 }
 
-/* Make share counts readable while typing and after leaving the field. */
-.stock-owned-input {
+/* Keep quantities and amounts legible at rest and while editing. */
+.stock-owned-input,
+:is(.action-bar, .wallet-controls, .buy-calculator) input[type="number"] {
     color: #212529;
     font-size: 14px;
     font-weight: 600;
 }
 
-    .stock-owned-input::placeholder {
-        color: #212529;
-        opacity: 1;
-    }
+.stock-owned-input::placeholder,
+:is(.action-bar, .wallet-controls, .buy-calculator) input[type="number"]::placeholder {
+    color: #212529;
+    opacity: 1;
+}
 
-/* Make Action Bar controls easier to tap on touch screens. */
-@media (pointer: coarse) {
-    .action-bar button,
-    .action-bar input[type="number"] {
-        min-height: 44px;
-    }
+/* Keep table text and controls readable without spreading inputs across wide cells. */
+.action-bar,
+.wallet-controls,
+.buy-calculator {
+    font-size: 0.875rem;
+}
 
-    .action-bar button {
-        min-width: 44px;
-    }
-
-    .action-bar input[type="number"] {
-        font-size: 16px;
+@media (min-width: 768px) {
+    .stock-owned-input,
+    :is(.action-bar, .wallet-controls, .buy-calculator) input[type="number"] {
+        max-width: 8rem;
     }
 }
 
-/* Keep share fields from stretching on wider screens. */
-@media (min-width: 768px) {
-    .stock-owned-input {
-        max-width: 8rem;
+/* Give touch controls more space while keeping the existing table layout. */
+@media (pointer: coarse) {
+    :is(.action-bar, .wallet-controls, .buy-calculator) :is(button, input[type="number"]) {
+        min-height: 44px;
+    }
+
+    :is(.action-bar, .wallet-controls, .buy-calculator) button {
+        min-width: 44px;
+    }
+
+    :is(.action-bar, .wallet-controls, .buy-calculator) input[type="number"] {
+        font-size: 1rem;
     }
 }
 
@@ -82,9 +92,33 @@ input[type="number"] {
     }
 
 /* Keep Action Bar errors readable on the gray page. */
+
+.action-bar {
+    table-layout: fixed;
+}
+
 .action-bar-error {
     padding: 0.5rem 0.75rem;
     background-color: #842029;
     color: #fff;
     font-size: 0.875rem;
+}
+
+/* Keep desktop controls within easy reach on wide monitors. */
+@media (min-width: 80rem) and (hover: hover) and (pointer: fine) {
+
+    body:has(.stock-calculator) {
+        background-color: #000;
+    }
+
+    .stock-calculator {
+        --calculator-table-font-size: 0.875rem;
+        max-width: 72rem;
+        margin-inline: auto;
+    }
+
+    .stock-calculator :is(.action-bar, .wallet-controls, .buy-calculator)
+        :is(button, input[type="number"]) {
+        min-height: 2rem;
+    }
 }

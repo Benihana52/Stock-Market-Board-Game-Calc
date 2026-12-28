@@ -556,7 +556,7 @@ export default class Stocklist extends Component {
         justifyContent: 'center',
     };
     totalStyle = {
-        fontSize: 10,
+        fontSize: 'var(--calculator-table-font-size, 10px)',
         backgroundColor: 'black',
         color: 'white',
         alignItems: 'center',
@@ -571,7 +571,7 @@ export default class Stocklist extends Component {
         width: '40%',
     };
     actionBarSubStyle = {
-        fontSize: 10,
+        fontSize: 'var(--calculator-table-font-size, 10px)',
         backgroundColor: 'black',
         color: 'white',
         alignItems: 'center',
@@ -586,56 +586,56 @@ export default class Stocklist extends Component {
         width: '40%',
     }
     alcoaStyle = {
-        fontSize: 10,
+        fontSize: 'var(--calculator-table-font-size, 10px)',
         backgroundColor: '#be3620',
         color: 'white',
         alignItems: 'center',
         justifyContent: 'center',
     };
     americanMotorsStyle = {
-        fontSize: 10,
+        fontSize: 'var(--calculator-table-font-size, 10px)',
         backgroundColor: '#c9a521',
         color: 'white',
         alignItems: 'center',
         justifyContent: 'center',
     };
     jICaseStyle = {
-        fontSize: 10,
+        fontSize: 'var(--calculator-table-font-size, 10px)',
         backgroundColor: '#d4942c',
         color: 'white',
         alignItems: 'center',
         justifyContent: 'center',
     };
     generalMillsStyle = {
-        fontSize: 10,
+        fontSize: 'var(--calculator-table-font-size, 10px)',
         backgroundColor: '#358ac1',
         color: 'white',
         alignItems: 'center',
         justifyContent: 'center',
     };
     intShoeStyle = {
-        fontSize: 10,
+        fontSize: 'var(--calculator-table-font-size, 10px)',
         backgroundColor: '#b24075',
         color: 'white',
         alignItems: 'center',
         justifyContent: 'center',
     };
     maytagStyle = {
-        fontSize: 10,
+        fontSize: 'var(--calculator-table-font-size, 10px)',
         backgroundColor: '#3b7973',
         color: 'white',
         alignItems: 'center',
         justifyContent: 'center',
     };
     westernPublishingStyle = {
-        fontSize: 10,
+        fontSize: 'var(--calculator-table-font-size, 10px)',
         backgroundColor: '#81a04e',
         color: 'white',
         alignItems: 'center',
         justifyContent: 'center',
     };
     whoolwrthStyle = {
-        fontSize: 10,
+        fontSize: 'var(--calculator-table-font-size, 10px)',
         backgroundColor: '#ba4625',
         color: 'white',
         alignItems: 'center',
@@ -814,7 +814,7 @@ export default class Stocklist extends Component {
 
         //console.log("I am rendering now!" + this.props)
         return (
-            <div style={{ backgroundColor: 'grey' }}>
+            <div className="stock-calculator" style={{ backgroundColor: 'grey' }}>
                 <div>
                     <h1 style={{
                         display: 'flex',
@@ -833,7 +833,7 @@ export default class Stocklist extends Component {
 
 
 
-                <Table style={{ fontSize: 10 }} bordered hover size="sm">
+                <Table style={{ fontSize: 'var(--calculator-table-font-size, 10px)' }} bordered hover size="sm">
                     <thead style={this.titleStyle} align='center'>
                         <tr>
                             <th>Stock</th>
@@ -1017,6 +1017,13 @@ export default class Stocklist extends Component {
                 </Table>
 
                 <Table className="action-bar">
+                    {this.state.actionExpanded && (
+                        <colgroup>
+                            <col />
+                            <col />
+                            <col />
+                        </colgroup>
+                    )}
                     <thead align='center' valign='center'>
                         <tr onClick={() => this.setState({ actionExpanded: !this.state.actionExpanded })}>
                             <th
@@ -1031,7 +1038,7 @@ export default class Stocklist extends Component {
                     {this.state.actionExpanded ?
                         <tbody>
                             <tr>
-                                <td style={{ backgroundColor: 'black', color: 'white', width: '12.5%' }} align='center' colSpan='1' className="square border-start">
+                                <td style={{ backgroundColor: 'black', color: 'white' }} align='center' colSpan='1' className="square border-start">
                                     <DropDownShareHolders
                                         name={this.state.actionBarShareHoldersFactor == 1 ? "1 for 1" : this.state.actionBarShareHoldersFactor == 2 ? "2 for 1" : "3 for 1"}
                                         onClick1={() => this.setState({ actionBarShareHoldersFactor: 1 })}
@@ -1076,7 +1083,7 @@ export default class Stocklist extends Component {
                                         })}
                                     />
                                 </td>
-                                <td style={{ backgroundColor: 'black', color: 'white', }} colSpan='1' className="square border-end">
+                                <td style={{ backgroundColor: 'black', color: 'white', }} align='center' colSpan='1' className="square border-end">
                                     <button
                                         onClick={() => this.handleActionBarStockApplyButton()}
                                         className="m-1"
@@ -1089,11 +1096,11 @@ export default class Stocklist extends Component {
                             </tr>
 
                             <tr style={{ backgroundColor: 'black', color: 'white', }} align='center'>
-                                <td colSpan='3' style={{ backgroundColor: 'black', color: 'green', width: '50%', fontSize: 15 }} className="square border-start border-end">
+                                <td colSpan='3' style={{ backgroundColor: 'black', color: '#8be28b', width: '50%', fontSize: 15 }} className="square border-start border-end">
                                     Add Stock
                                 </td>
                             </tr>
-                            <tr style={{ backgroundColor: 'black', color: 'white', fontSize: 10 }} align='center'>
+                            <tr style={{ backgroundColor: 'black', color: 'white', fontSize: 'var(--calculator-table-font-size, 10px)' }} align='center'>
                                 <td style={{ backgroundColor: 'black', color: 'white', }} align='center' colSpan='1' className="square border-start">
                                     <DropDownStocks
                                         name={this.state.dropDownButtonStockAddTitle}
@@ -1154,11 +1161,11 @@ export default class Stocklist extends Component {
                             </tr>
 
                             <tr style={{ backgroundColor: 'black', color: 'white', }} align='center'>
-                                <td colSpan='3' style={{ backgroundColor: 'black', color: 'red', width: '50%', fontSize: 15 }} className="square border-start border-end">
+                                <td colSpan='3' style={{ backgroundColor: 'black', color: '#ff9292', width: '50%', fontSize: 15 }} className="square border-start border-end">
                                     Sub. Stock
                                 </td>
                             </tr>
-                            <tr style={{ backgroundColor: 'black', color: 'white', fontSize: 10 }} align='center'>
+                            <tr style={{ backgroundColor: 'black', color: 'white', fontSize: 'var(--calculator-table-font-size, 10px)' }} align='center'>
                                 <td style={{ backgroundColor: 'black', color: 'white', }} align='center' colSpan='1' className="square border-start">
                                     <DropDownStocks
                                         name={this.state.dropDownButtonStockSubTitle}
@@ -1219,11 +1226,11 @@ export default class Stocklist extends Component {
                             </tr>
 
                             <tr style={{ backgroundColor: 'black', color: 'white', }} align='center'>
-                                <td colSpan='3' style={{ backgroundColor: 'black', color: 'green', width: '50%', fontSize: 15 }} className="square border-start border-end">
+                                <td colSpan='3' style={{ backgroundColor: 'black', color: '#8be28b', width: '50%', fontSize: 15 }} className="square border-start border-end">
                                     Buy Stock
                                 </td>
                             </tr>
-                            <tr style={{ backgroundColor: 'black', color: 'white', fontSize: 10 }} align='center'>
+                            <tr style={{ backgroundColor: 'black', color: 'white', fontSize: 'var(--calculator-table-font-size, 10px)' }} align='center'>
                                 <td style={{ backgroundColor: 'black', color: 'white', }} align='center' colSpan='1' className="square border-start">
                                     <DropDownStocks
                                         name={this.state.dropDownButtonBuyStockTitle}
@@ -1284,11 +1291,11 @@ export default class Stocklist extends Component {
                             </tr>
 
                             <tr style={{ backgroundColor: 'black', color: 'white', }} align='center'>
-                                <td colSpan='3' style={{ backgroundColor: 'black', color: 'red', width: '50%', fontSize: 15 }} className="square border-start border-end">
+                                <td colSpan='3' style={{ backgroundColor: 'black', color: '#ff9292', width: '50%', fontSize: 15 }} className="square border-start border-end">
                                     Sell Stock
                                 </td>
                             </tr>
-                            <tr style={{ backgroundColor: 'black', color: 'white', fontSize: 10 }} align='center'>
+                            <tr style={{ backgroundColor: 'black', color: 'white', fontSize: 'var(--calculator-table-font-size, 10px)' }} align='center'>
                                 <td style={{ backgroundColor: 'black', color: 'white', }} align='center' colSpan='1' className="square border-start">
                                     <DropDownStocks
                                         name={this.state.dropDownButtonSellStockTitle}
@@ -1349,11 +1356,11 @@ export default class Stocklist extends Component {
                             </tr>
 
                             <tr style={{ backgroundColor: 'black', color: 'white', }} align='center'>
-                                <td colSpan='3' style={{ backgroundColor: 'black', color: 'red', width: '50%', fontSize: 15 }} className="square border-start border-end">
+                                <td colSpan='3' style={{ backgroundColor: 'black', color: '#ff9292', width: '50%', fontSize: 15 }} className="square border-start border-end">
                                     Sell At Base Price
                                 </td>
                             </tr>
-                            <tr style={{ backgroundColor: 'black', color: 'white', fontSize: 10 }} align='center'>
+                            <tr style={{ backgroundColor: 'black', color: 'white', fontSize: 'var(--calculator-table-font-size, 10px)' }} align='center'>
                                 <td style={{ backgroundColor: 'black', color: 'white', }} align='center' colSpan='1' className="square border-start">
                                     <DropDownStocks
                                         name={this.state.dropDownButtonSellBasePriceStockTitle}
@@ -1391,7 +1398,8 @@ export default class Stocklist extends Component {
                                         })}
                                     />
                                 </td>
-                                <td colSpan='2' className="square border-end" align='center'>
+                                <td></td>
+                                <td className="square border-end" align='center'>
                                     <button
                                         onClick={() => this.handleActionBarSellBasePriceButton()}
                                         className="m-1"
@@ -1448,7 +1456,7 @@ export default class Stocklist extends Component {
                     </p>
                 </div>
 
-                <Table /*Stock Control*/ style={{ fontSize: 10 }} striped bordered hover size="sm">
+                <Table /*Stock Control*/ style={{ fontSize: 'var(--calculator-table-font-size, 10px)' }} striped bordered hover size="sm">
                     <thead style={this.titleStyle} align='center'>
                         <tr>
                             <th>
@@ -1645,7 +1653,7 @@ export default class Stocklist extends Component {
                     </tbody>
                 </Table>
 
-                <Table /*Wallet Table*/>
+                <Table className="wallet-controls">
                     <thead align='center' valign='center'>
                         <tr>
                             <th
@@ -1664,10 +1672,10 @@ export default class Stocklist extends Component {
                             </td>
                         </tr>
                         <tr style={{ backgroundColor: 'black', color: 'white', }} align='center' className="square border-start">
-                            <td colSpan='2' className="square border-end" style={{ color: 'green' }}>
+                            <td colSpan='2' className="square border-end" style={{ color: '#8be28b' }}>
                                 Add Funds
                             </td>
-                            <td colSpan='2' className=" border-end" style={{ color: 'red' }}>
+                            <td colSpan='2' className=" border-end" style={{ color: '#ff9292' }}>
                                 Sub. Funds
                             </td>
                         </tr>
@@ -1735,7 +1743,7 @@ export default class Stocklist extends Component {
                     <p></p>
                 </div>
 
-                <Table  /*Buy Calculator*/ style={{ fontSize: 10 }} bordered hover responsive size="sm">
+                <Table className="buy-calculator" bordered hover responsive size="sm">
                     <thead style={this.titleStyle} align='center'>
                         <tr>
                             <th>Stock</th>
